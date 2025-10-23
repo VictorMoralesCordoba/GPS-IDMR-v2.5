@@ -1,0 +1,207 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, siunitx, physics, graphicx, hyperref}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[group-separator={,}]{siunitx}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\setlength{\parskip}{0.5em}
+
+% Comandos personalizados
+\newcommand{\GeV}{\si{\giga\electronvolt}}
+\newcommand{\invGeV}{\si{\per\giga\electronvolt}}
+\newcommand{\idmr}{\text{IDMR}}
+
+\title{Configurable Simulation of Scalar--Metric Time Shifts in GPS Clocks \\ \large IDMR--YM Model v2.5}
+\author{Victor Eduardo Morales Córdoba \\ \small ORCID: 0009-0000-8787-6141}
+\date{23 October 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This module presents a configurable simulation framework for scalar--metric time shifts in GPS satellite clocks using the IDMR--YM theoretical framework. The model incorporates dual mass generation, scalar--metric coupling, and dynamic geometric modulation through the formal Lagrangian structure. Version 2.5 introduces multiple parameter configurations and scalar field profiles, enabling both realistic parameter studies and conceptual demonstrations. For the conceptual configuration, we compute a time shift of $\Delta\tau_{\idmr} = \num{4.294e-2}~\si{\second}$ per orbital period, significantly exceeding GPS timing precision and demonstrating the framework's capability to model scalar--metric effects.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Global Positioning System (GPS) synchronization relies on precise relativistic corrections derived from General Relativity (GR), accounting for gravitational potential and relative motion \cite{ashby2002}. The IDMR--YM framework \cite{idmr2024} proposes an additional scalar--metric modulation that may induce measurable deviations in proper time integration.
+
+This document presents Version 2.5 of the GPS--IDMR simulation framework, featuring configurable parameters and multiple scalar field profiles. The modular architecture supports both physically realistic parameter studies and conceptual demonstrations of scalar--metric effects.
+
+\section{Theoretical Framework: IDMR--YM Model}
+
+The IDMR--YM framework introduces scalar--metric coupling through the following fundamental equations:
+
+\subsection{Lagrangian Density}
+\begin{equation}
+\mathcal{L}_{\text{IDMR-YM}} = \bar{\psi}\left(i\gamma^{\mu}D_{\mu}(\phi,A) - m(\phi)\right)\psi + \frac{1}{2}g_{\mu\nu}(\phi)\partial^{\mu}\phi\partial^{\nu}\phi - V(\phi)
+\end{equation}
+
+\subsection{Dual Mass Mechanism}
+\begin{equation}
+m(\phi) = \alpha\phi^2 + \beta(\partial_{\mu}\phi\partial^{\mu}\phi)
+\end{equation}
+
+\subsection{Extended Covariant Derivative}
+\begin{equation}
+D_{\mu}(\phi,A) = \partial_{\mu} + ieA_{\mu} + i\Gamma_{\mu}(\phi)
+\end{equation}
+
+\subsection{Scalar Geometric Connection}
+\begin{equation}
+\Gamma_{\mu}(\phi) = \frac{\epsilon\phi\partial_{\mu}\phi}{1 + \epsilon\phi^2}
+\end{equation}
+
+\subsection{Metric Modulation}
+\begin{equation}
+g_{\mu\nu}(\phi) = \eta_{\mu\nu}(1 + \epsilon\phi^2)
+\end{equation}
+
+\section{GPS Application: Proper Time Modulation}
+
+For GPS synchronization, the proper time experienced by an orbiting clock is given by:
+\begin{equation}
+\tau = \int \sqrt{-g_{\mu\nu}dx^\mu dx^\nu} \approx \int \sqrt{-g_{00}(\phi)}\,dt
+\end{equation}
+
+Substituting the modulated metric component $g_{00}(\phi) = -(1 + 2\Phi/c^2 + \epsilon\phi^2)$:
+\begin{equation}
+\Delta t_{\idmr} = \int_0^T \left[1 + \frac{\Phi}{c^2} + \frac{\epsilon\phi^2}{2}\right] dt
+\end{equation}
+
+where $\Phi = -GM_E/r$ is the gravitational potential.
+
+\subsection{Scalar Field Profiles}
+
+The framework supports multiple scalar field configurations:
+
+\subsubsection{Gaussian Profile (Conceptual)}
+\begin{equation}
+\phi(r) = \phi_0 \exp\left[-\frac{(r - r_{\text{center}})^2}{2\sigma^2}\right]
+\end{equation}
+with $r_{\text{center}} = \SI{2.02e7}{\meter}$, $\sigma = \SI{5e6}{\meter}$.
+
+\subsubsection{Inverse Square Profile (Realistic)}
+\begin{equation}
+\phi(r) = \phi_0 \left(\frac{R_E}{r - R_E}\right)^2
+\end{equation}
+
+\section{Simulation Framework v2.5}
+
+\subsection{Configurable Parameters}
+
+\begin{table}[h]
+\centering
+\caption{Simulation Configurations in IDMR--YM v2.5}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Parameter} & \textbf{Conceptual} & \textbf{Realistic} \\
+\midrule
+$\epsilon$ & \num{1.00e-25} & \num{1.00e-35} \\
+$\phi_0$ (\GeV) & \num{1.00e10} & \num{1.00e3} \\
+Scalar Profile & Gaussian & $1/r^2$ \\
+Semi-major axis (\si{\meter}) & \num{2.656e7} & \num{2.656e7} \\
+Eccentricity & 0.01 & 0.01 \\
+Orbital Period (\si{\hour}) & 12 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Physical Constants}
+
+\begin{align}
+c &= \SI{2.998e8}{\meter\per\second} \\
+GM_E &= \SI{3.986e14}{\cubic\meter\per\square\second} \\
+R_E &= \SI{6.371e6}{\meter} \\
+\text{Clock Precision} &= \SI{1e-9}{\second}
+\end{align}
+
+\section{Simulation Results and Analysis}
+
+\subsection{Conceptual Configuration Results}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\textwidth]{gps_idmr_conceptual_analysis.png}
+\caption{Simulation results for the conceptual configuration showing: (top left) IDMR time correction rate, (top right) scalar field evolution and orbital altitude, (bottom) quantitative results summary. The simulation demonstrates a significant time shift of $\Delta\tau = \SI{4.294e-2}{\second}$ per orbital period.}
+\label{fig:conceptual_results}
+\end{figure}
+
+The conceptual configuration produces the following key results:
+
+\begin{align}
+\Delta\tau_{\idmr} &= \SI{4.294e-2}{\second} \\
+\text{Relative Shift} &= \num{9.939e-7} \\
+\phi_{\text{range}} &= \SIrange{4.16e9}{4.76e9}{\giga\electronvolt} \\
+\epsilon\phi^2_{\text{range}} &= \numrange{1.73e-6}{2.26e-6}
+\end{align}
+
+As shown in Figure~\ref{fig:conceptual_results}, the simulation reveals:
+
+\begin{itemize}
+\item \textbf{IDMR Correction Rate}: Ranges between \SIrange{900}{1050}{\nano\second\per\second}, indicating the instantaneous proper time modification due to scalar--metric coupling.
+
+\item \textbf{Scalar Field Evolution}: The Gaussian profile produces field values of approximately \SIrange{4.2e9}{4.7e9}{\giga\electronvolt} throughout the orbit, with minimal variation due to the orbital geometry.
+
+\item \textbf{Orbital Stability}: The GPS altitude remains stable around \SI{20000}{\kilo\meter}, as expected for the nominal orbit.
+
+\item \textbf{Experimental Significance}: The total time shift of \SI{42.94}{\milli\second} exceeds GPS timing precision by seven orders of magnitude, demonstrating the conceptual detectability of the effect.
+\end{itemize}
+
+\subsection{Theoretical Interpretation}
+
+The significant time shift arises from the scalar--metric coupling term in the proper time integral:
+
+\begin{equation}
+\Delta\tau_{\idmr} \approx \frac{\epsilon}{2} \int_0^T \phi^2(t)  dt
+\end{equation}
+
+For the conceptual parameters, the time-averaged value of $\epsilon\phi^2/2$ is approximately \SI{1e-6}, leading to the observed millisecond-level shifts over a \SI{12}{\hour} orbital period.
+
+\section{Discussion and Implications}
+
+The IDMR--YM v2.5 framework provides a robust platform for investigating scalar--metric modifications to proper time integration in GPS systems. The configurable architecture enables:
+
+\begin{itemize}
+\item \textbf{Parameter space exploration} of scalar--metric couplings
+\item \textbf{Conceptual demonstrations} of beyond-GR effects
+\item \textbf{Experimental constraints} derivation from timing data
+\item \textbf{Educational applications} in relativistic physics
+\end{itemize}
+
+The significant time shift in the conceptual configuration ($\Delta\tau = \SI{42.94}{\milli\second}$) demonstrates the framework's capability to model substantial deviations from GR predictions, while the realistic configuration provides physically motivated parameter bounds.
+
+\subsection{Experimental Prospects}
+
+While the conceptual configuration demonstrates the mathematical consistency of scalar--metric effects, future work will focus on:
+
+\begin{itemize}
+\item \textbf{Realistic parameter constraints} from current GPS data
+\item \textbf{Sensitivity analysis} for next-generation atomic clocks
+\item \textbf{Multi-satellite correlations} to distinguish scalar effects from systematic errors
+\item \textbf{Cosmological connections} to dark energy and modified gravity
+\end{itemize}
+
+\section{Conclusion}
+
+The IDMR--YM v2.5 framework extends the theoretical foundation with a configurable simulation architecture for scalar--metric time shifts in GPS systems. The modular design supports both conceptual demonstrations and realistic parameter studies, providing a versatile tool for investigating scalar--metric interactions and their implications for precision timing, gravitational physics, and fundamental theoretical frameworks.
+
+The conceptual simulation successfully demonstrates that scalar--metric couplings can produce experimentally significant time shifts, establishing the IDMR--YM framework as a valuable tool for beyond-Standard Model phenomenology and experimental design.
+
+\begin{thebibliography}{9}
+\bibitem{idmr2024} V. E. Morales Córdoba, \textit{IDMR--YM Framework: Induced Mass and Metric Rescaling}, Zenodo, 2024. \url{https://doi.org/10.5281/zenodo.XXXXXXX}
+\bibitem{ashby2002} N. Ashby, \textit{Relativity and GPS}, Physics Today, 2002.
+\bibitem{schwartz2014} M. D. Schwartz, \textit{Quantum Field Theory and the Standard Model}, Cambridge University Press, 2014.
+\bibitem{dirac1928} P. A. M. Dirac, \textit{The Quantum Theory of the Electron}, Proc. R. Soc. Lond. A, 1928.
+\end{thebibliography}
+
+\end{document}

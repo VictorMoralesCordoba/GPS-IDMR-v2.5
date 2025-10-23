@@ -1,0 +1,22 @@
+# GPS–IDMR v2.5 – Changelog
+
+## Version: 2.5
+## Date: 2025-10-23
+## Author: Victor Eduardo Morales Córdoba
+
+### �� Changes from v2.4:
+- Refactored into a configurable simulation class with multiple scenarios
+- Corrected IDMR time shift formula to avoid unphysical divergence
+- Added support for scalar field profiles: '1/r²' and 'gaussian'
+- Implemented robust Kepler solver with convergence check
+- Added command-line interface with argparse
+- Improved visualization layout and saved output dynamically
+- Updated physical constants and orbital parameters
+- Added MIT license and full metadata header
+
+### �� Related modules:
+- IDMR–YM Formal Framework
+- Laboratory Force Constraints
+- GRB–IDMR Simulation
+
+### �� DOI: *(to be assigned upon Zenodo upload)*
